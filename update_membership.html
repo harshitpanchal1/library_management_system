@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Update Membership</h3>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Membership ID</label>
+        <input type="number" name="member_id" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Action</label><br>
+
+        <input type="radio" name="action" value="extend" checked> Extend (6 Months)
+        <input type="radio" name="action" value="cancel" class="ms-3"> Cancel Membership
+    </div>
+
+    <button type="submit" class="btn btn-warning">Update Membership</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Update Book</h3>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Select Book</label>
+        <select name="book_id" class="form-select" required>
+            <option value="">-- Select Book --</option>
+            {% for book in books %}
+            <option value="{{ book.id }}">
+                {{ book.title }} - {{ book.author }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Book Title</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Author Name</label>
+        <input type="text" name="author" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Serial Number</label>
+        <input type="text" name="serial" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Type</label><br>
+        <input type="radio" name="type" value="Book" checked> Book
+        <input type="radio" name="type" value="Movie" class="ms-3"> Movie
+    </div>
+
+    <button type="submit" class="btn btn-success">Update Book</button>
+
+</form>
+
+{% endblock %}

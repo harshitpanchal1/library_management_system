@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Return Book</h3>
+
+<form method="POST">
+
+    <div class="card p-4">
+
+        <label class="form-label">Select Book to Return</label>
+
+        {% if records %}
+            {% for record in records %}
+            <div class="form-check">
+                <input class="form-check-input" type="radio"
+                       name="issue_id" value="{{ record.id }}" required>
+                <label class="form-check-label">
+                    {{ record.title }} |
+                    Due Date: {{ record.due_date }}
+                </label>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-danger">No Issued Books Found</p>
+        {% endif %}
+
+        <button type="submit" class="btn btn-danger mt-3">
+            Confirm Return
+        </button>
+
+    </div>
+
+</form>
+
+{% endblock %}

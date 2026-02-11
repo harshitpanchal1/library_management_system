@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Fine Payment</h3>
+
+<div class="card p-4">
+
+    <p><strong>Fine Amount:</strong> ₹ {{ fine }}</p>
+
+    <form method="POST">
+
+        {% if fine > 0 %}
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="paid" id="paid">
+            <label class="form-check-label" for="paid">
+                Fine Paid
+            </label>
+        </div>
+        {% else %}
+        <p class="text-success">No Fine Pending</p>
+        {% endif %}
+
+        <div class="mb-3">
+            <label class="form-label">Remarks (Optional)</label>
+            <input type="text" name="remarks" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Confirm</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

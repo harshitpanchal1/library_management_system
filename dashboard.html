@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Welcome, {{ session.name }}</h3>
+
+<div class="row">
+
+    {% if session.role == "admin" %}
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>Maintenance</h5>
+            <a href="/add_book" class="btn btn-outline-primary btn-sm mb-2">Add Book</a>
+            <a href="/update_book" class="btn btn-outline-primary btn-sm mb-2">Update Book</a>
+            <a href="/add_membership" class="btn btn-outline-primary btn-sm mb-2">Add Membership</a>
+            <a href="/update_membership" class="btn btn-outline-primary btn-sm mb-2">Update Membership</a>
+            <a href="/user_management" class="btn btn-outline-primary btn-sm">User Management</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>Transactions</h5>
+            <a href="/issue_book" class="btn btn-outline-success btn-sm mb-2">Issue Book</a>
+            <a href="/return_book" class="btn btn-outline-danger btn-sm">Return Book</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
